@@ -1,0 +1,11 @@
+.git
+.gitignore
+validate_levels.py
+Construct 3
+Tiled
+*.url
+*.txt
+!License.txt
+Preview.png
+SampleA.png
+SampleB.png

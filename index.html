@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Srijita's Quest: Save Worm Vansh!</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <header id="top-bar">
+      <div class="brand">Srijita's Quest <span class="subtitle">Save Worm Vansh!</span></div>
+      <div class="controls-bar">
+        <button id="btn-worlds" class="ui-btn" title="World Select">Worlds</button>
+        <button id="btn-restart" class="ui-btn" title="Restart Level (R)">Restart</button>
+        <button id="btn-mute" class="ui-btn" title="Toggle Sound (M)">Sound: ON</button>
+      </div>
+    </header>
+
+    <div id="canvas-wrap">
+      <canvas id="game-canvas" width="720" height="432"></canvas>
+
+      <!-- Title Screen Overlay -->
+      <div id="overlay-title" class="overlay active">
+        <div class="card title-card">
+          <div class="badge">A Pixel Platformer Adventure</div>
+          <h1>Srijita's Quest</h1>
+          <h2>Save Worm Vansh!</h2>
+          <p class="story-hook">
+            The Evil Witch turned Vansh into a tiny worm and carried him off to her Citadel!
+            Journey across 4 worlds, battle her minions, and bring Vansh back!
+          </p>
+          <div class="btn-row">
+            <button id="btn-start-story" class="primary-btn">Start Adventure</button>
+            <button id="btn-continue" class="secondary-btn" style="display:none;">Continue</button>
+            <button id="btn-open-worlds" class="secondary-btn">World Select</button>
+          </div>
+          <div class="controls-hint">
+            <span><strong>Move:</strong> A / D or Arrow Keys</span>
+            <span><strong>Jump:</strong> Space / W / Up</span>
+            <span><strong>Climb:</strong> W / S or Up / Down</span>
+            <span><strong>Restart:</strong> R</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story / Cutscene Overlay -->
+      <div id="overlay-story" class="overlay">
+        <div class="card story-card">
+          <canvas id="story-canvas" width="360" height="140"></canvas>
+          <div id="story-speaker" class="speaker-tag">Narrator</div>
+          <p id="story-text"></p>
+          <div class="btn-row">
+            <button id="btn-story-next" class="primary-btn">Next &rarr;</button>
+            <button id="btn-story-skip" class="secondary-btn">Skip</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- World Select Overlay -->
+      <div id="overlay-worlds" class="overlay">
+        <div class="card worlds-card">
+          <h2>Select World &amp; Level</h2>
+          <div id="worlds-grid" class="worlds-grid"></div>
+          <div class="btn-row">
+            <button id="btn-unlock-all" class="secondary-btn">Unlock All Worlds</button>
+            <button id="btn-close-worlds" class="secondary-btn">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete / Game Over / Victory Overlay -->
+      <div id="overlay-result" class="overlay">
+        <div class="card result-card">
+          <h2 id="result-title">Level Clear!</h2>
+          <p id="result-desc"></p>
+          <div id="result-stats" class="result-stats"></div>
+          <div class="btn-row">
+            <button id="btn-result-primary" class="primary-btn">Next Level</button>
+            <button id="btn-result-secondary" class="secondary-btn">Replay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Touch Controls -->
+    <div id="touch-controls">
+      <div class="touch-left">
+        <button class="touch-btn" data-key="left">&larr;</button>
+        <button class="touch-btn" data-key="right">&rarr;</button>
+      </div>
+      <div class="touch-right">
+        <button class="touch-btn" data-key="up">&uarr;</button>
+        <button class="touch-btn jump-btn" data-key="jump">JUMP</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
